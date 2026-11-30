@@ -66,6 +66,7 @@ in
       (lib.mkIf config.machine.can_compile
         (texlive.combined.scheme-full.withPackages((ps: with ps; [ pkgs.sagetex ]))))
       typst
+      lean4
       (myutils.packageFromCommit {
         rev = "c2ae88e026f9525daf89587f3cbee584b92b6134b9";
         packageName = "sageWithDoc";
