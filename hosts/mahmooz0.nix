@@ -24,8 +24,8 @@ in
     ]) ++ [
       # venus launchers: `run-mahmooz1-vm` (cocoa window) and
       # `run-mahmooz1-vm-console` (serial console).
-      self.packages.${pkgs.stdenv.hostPlatform.system}.vm
-      self.packages.${pkgs.stdenv.hostPlatform.system}.vm-headless
+      # self.packages.${pkgs.stdenv.hostPlatform.system}.vm
+      # self.packages.${pkgs.stdenv.hostPlatform.system}.vm-headless
     ];
 
     # necessary temporary fix

@@ -11,7 +11,8 @@
     time.timeZone = "Asia/Jerusalem";
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
-    nix.settings.auto-optimise-store = true;
+    # dedupe the store on a schedule, not on every write (slow on darwin)
+    nix.optimise.automatic = true;
 
     # not needed with flakes and causes a bunch of warnings
     nix.channel.enable = false;
