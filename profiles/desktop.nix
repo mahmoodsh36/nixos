@@ -56,6 +56,7 @@ in
       scrcpy
       xournalpp
       opencode
+      spotify
 
       # nix specific
       nixos-generators
