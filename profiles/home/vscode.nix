@@ -18,6 +18,7 @@
         hediet.vscode-drawio
         james-yu.latex-workshop
         ms-python.python
+        ms-python.vscode-pylance
         ms-toolsai.jupyter
         ms-toolsai.jupyter-keymap
         ms-toolsai.jupyter-renderers
@@ -29,6 +30,8 @@
         yzhang.markdown-all-in-one
       ];
       profiles.default.userSettings = {
+        "workbench.colorTheme" = "Gruvbox Dark Hard";
+        "python.languageServer" = "Pylance";
         "files.insertFinalNewline" = false;
         "editor.wordWrap" = "on";
         "workbench.startupEditor" = "newUntitledFile";
@@ -39,6 +42,7 @@
         "vim.useSystemClipboard" = true;
         "explorer.confirmDragAndDrop" = false;
         "security.workspace.trust.enabled" = false;
+        "chat.disableAIFeatures" = true;
         # "jupyter.askForKernelRestart" = false;
         "continue.telemetryEnabled" = false;
         "editor.fontLigatures" = true;
