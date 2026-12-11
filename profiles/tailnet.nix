@@ -66,7 +66,7 @@ in
         description = "pin declarative headscale preauth key from env.sh";
         after = [ "headscale.service" ];
         wants = [ "headscale.service" ];
-        path = with pkgs; [ sqlite apacheHttpd jq headscale gnugrep coreutils gawk config.services.tailscale.package ];
+        path = with pkgs; [ sqlite apacheHttpd jq headscale coreutils gawk config.services.tailscale.package ];
         script = ''
           set -euo pipefail
           DB="${config.services.headscale.settings.database.sqlite.path or "/var/lib/headscale/db.sqlite"}"
@@ -100,10 +100,12 @@ in
           fi
           [ -f "$DB" ] || { echo "headscale db not found at $DB" >&2; exit 1; }
 
-          if ! headscale users list 2>/dev/null | grep -qw mahmooz; then
-            headscale users create mahmooz || true
+          # json only: the table is ANSI-coloured, which defeats grep -w
+          USER_ID=$(headscale users list -o json | jq -r '.[]? | select(.name=="mahmooz") | .id // empty')
+          if [ -z "$USER_ID" ]; then
+            headscale users create mahmooz
+            USER_ID=$(headscale users list -o json | jq -r '.[]? | select(.name=="mahmooz") | .id // empty')
           fi
-          USER_ID=$(headscale users list -o json | jq -r '.[] | select(.name=="mahmooz") | .id // empty')
           [ -n "$USER_ID" ] || { echo "could not find headscale user mahmooz" >&2; exit 1; }
 
           if [ "$(sqlite3 "$DB" "SELECT COUNT(*) FROM pre_auth_keys WHERE prefix='$PREFIX';")" -ge 1 ]; then
