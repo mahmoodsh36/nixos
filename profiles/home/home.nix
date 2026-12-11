@@ -11,10 +11,10 @@ let
   work_dir = "${config.machine.main_dir}/work";
   # ssot for shell env vars.
   sessionVars = rec {
-    PYTHON_HISTORY = "${homedir}/brain/python_history";
     HOME_DIR = homedir;
     MAIN_DIR = main_dir;
     BRAIN_DIR = "${MAIN_DIR}/brain";
+    PYTHON_HISTORY = "${BRAIN_DIR}/python_history";
     MUSIC_DIR = "${MAIN_DIR}/music";
     WORK_DIR = work_dir;
     work = WORK_DIR;

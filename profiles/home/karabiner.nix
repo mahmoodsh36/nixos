@@ -72,6 +72,7 @@ in
                   (launchApp "b" "Firefox")
                   (launchApp "e" "Emacs")
                   (launchApp "m" "Lem Gecko")
+                  (launchApp "u" "Spotify")
                   # (launchApp "return_or_enter" "WezTerm")
                   (launchCommand "return_or_enter" "export WEZTERM_CONFIG_FILE=$HOME/.config/wezterm/wezterm.lua; open -a wezterm")
                   (openLatestScreenshot "i")
