@@ -30,7 +30,7 @@
         yzhang.markdown-all-in-one
       ];
       profiles.default.userSettings = {
-        "workbench.colorTheme" = "Gruvbox Dark Hard";
+        "workbench.colorTheme" = "Gruvbox Dark Medium";
         "python.languageServer" = "Pylance";
         "files.insertFinalNewline" = false;
         "editor.wordWrap" = "on";

@@ -57,6 +57,7 @@ in
       xournalpp
       opencode
       spotify
+      claude-code
 
       # nix specific
       nixos-generators
