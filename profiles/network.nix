@@ -319,7 +319,7 @@ in
       rules."50-tailscale" = {
         onState = ["routable"];
         script = ''
-          IP=${lib.getExe pkgs.iproute2}
+          IP=${lib.getExe' pkgs.iproute2 "ip"}
           IFACE=$($IP route | awk '/default/ {print $5}')
           [ -n "$IFACE" ] || IFACE="enp1s0"  # fallback
           ${lib.getExe pkgs.ethtool} -K "$IFACE" rx-udp-gro-forwarding on rx-gro-list off
