@@ -162,7 +162,7 @@
               ./disko-raid1.nix
             ];
             mahmooz4 = [
-              ./hardware-configuration.nix
+              ./hosts/mahmooz4/hardware-configuration.nix
               ({ lib, ... }: {
                 config = {
                   machine.name = "mahmooz4";
