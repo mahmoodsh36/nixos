@@ -37,6 +37,7 @@
       ripgrep
       parallel
       fd # alternative to find
+      jdupes
       dash
       lsof
       tree
