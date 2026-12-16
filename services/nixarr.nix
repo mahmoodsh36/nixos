@@ -28,6 +28,15 @@ in
   options.services.nixarr.enable =
     lib.mkEnableOption "the nixarr media suite, gated on the ${volume} volume";
 
+  # nixarr's wait-for-* units poll forever and hang switch-to-configuration
+  options.systemd.services = lib.mkOption {
+    type = lib.types.attrsOf (lib.types.submodule ({ name, ... }: {
+      config.serviceConfig = lib.mkIf
+        (cfg.enable && (lib.hasSuffix "-api" name || lib.hasSuffix "-sync-config" name))
+        { TimeoutStartSec = lib.mkDefault "5min"; };
+    }));
+  };
+
   config = lib.mkMerge [
     {
       # home servers with a data volume get the suite, hosts without one (no
@@ -63,13 +72,21 @@ in
       # mounted, so on first setup they land in the empty mountpoint on the
       # root fs and are then shadowed by the real volume. re-run them once the
       # volume is actually there so the tree exists on it.
-      systemd.services = lib.genAttrs gated (name: mountGate.gate volume) // {
+      systemd.services = lib.genAttrs gated (name: mountGate.gate volume // {
+        # without their state dirs the arrs crash but stay "running"
+        requires = (mountGate.gate volume).requires ++ [ "nixarr-dirs.service" ];
+      }) // {
         nixarr-dirs = mountGate.gate volume // {
           description = "Create nixarr directories on ${volume}";
           before = map (name: "${name}.service") gated;
           serviceConfig = {
             Type = "oneshot";
             RemainAfterExit = true;
+            # tmpfiles refuses root-owned dirs under a user-owned parent, hence root + acl
+            ExecStartPre = [
+              "${pkgs.coreutils}/bin/chown root:root ${volume}"
+              "${pkgs.acl}/bin/setfacl -m u:${config.machine.user}:rwx -m d:u:${config.machine.user}:rwx ${volume}"
+            ];
             ExecStart = "${lib.getExe' config.systemd.package "systemd-tmpfiles"} --create --prefix=${arrRoot}";
           };
         };
