@@ -38,6 +38,45 @@
       parallel
       fd # alternative to find
       jdupes
+      (pkgs.writeShellApplication {
+        name = "dedupe-keep";
+        runtimeInputs = [ pkgs.jdupes pkgs.coreutils ];
+        text = ''
+          if [ $# -lt 2 ]; then
+            echo "usage: dedupe-keep ROOT KEEP_DIR [--delete]" >&2
+            echo "removes copies under ROOT of files in KEEP_DIR (dry run without --delete)" >&2
+            exit 1
+          fi
+          root=$(realpath "$1")
+          keep=$(realpath "$2")
+          delete=false
+          [ "''${3:-}" = "--delete" ] && delete=true
+          case "$keep/" in
+            "$root"/*) ;;
+            *) echo "$keep is not under $root" >&2; exit 1 ;;
+          esac
+
+          group=()
+          flush() {
+            local f kept=""
+            for f in "''${group[@]}"; do
+              if [[ $f == "$keep"/* ]]; then kept=$f; break; fi
+            done
+            if [ -n "$kept" ]; then
+              for f in "''${group[@]}"; do
+                [ "$f" = "$kept" ] && continue
+                if $delete; then rm -v -- "$f"; else echo "would remove: $f (copy of $kept)"; fi
+              done
+            fi
+            group=()
+          }
+          # -0 output: files end in \0, an empty record ends a set
+          while IFS= read -r -d "" f; do
+            if [ -z "$f" ]; then flush; else group+=("$f"); fi
+          done < <(jdupes -q -0 -r "$root")
+          flush
+        '';
+      })
       dash
       lsof
       tree
