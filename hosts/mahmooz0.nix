@@ -38,6 +38,8 @@ in
     # /etc/resolver files written by tailscaled are ignored on macos 26.
     # dns itself comes from services.tailscale.overrideLocalDns, do not set it here.
     networking.search = [ "tailnet.${constants.mydomain}" ];
+    # search is only applied to the services listed here.
+    networking.knownNetworkServices = [ "Wi-Fi" "USB 10/100/1000 LAN" ];
 
     users.users."${config.machine.user}" = {
       name = config.machine.user;
