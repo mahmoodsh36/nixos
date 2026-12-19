@@ -22,6 +22,7 @@ in
     ./profiles/home/home.nix
     ./services/record.nix
     ./services/nixarr.nix
+    ./services/trackify.nix
   ];
 
   config = {

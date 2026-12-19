@@ -25,6 +25,10 @@
       url = "github:mahmoodsh36/cltpt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    trackify = {
+      url = "github:mahmoodsheikh36/trackify";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -223,6 +227,7 @@
                 config = {
                   machine.name = "mahmooz3";
                   machine.is_exit_node = true;
+                  services.trackify.enable = true;
                   vps.disk = "/dev/vda";
                   networking.firewall.allowedTCPPorts = [ 43594 ];
                 };
